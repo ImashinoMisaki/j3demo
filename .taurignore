@@ -1,0 +1,5 @@
+desktop/jvmsense3-tauri-client/node_modules/
+desktop/jvmsense3-tauri-client/node_modules/.vite-temp/
+desktop/jvmsense3-tauri-client/dist/
+desktop/jvmsense3-tauri-client/.svelte-kit/
+desktop/jvmsense3-tauri-client/.vite/

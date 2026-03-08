@@ -1,0 +1,42 @@
+[package]
+name = "jvmsense3"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+members = [".", "desktop/jvmsense3-tauri-client/src-tauri"]
+resolver = "2"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[dependencies]
+anti-debug = { version = "0.3.0", features = ["deep-detect"] }
+anyhow = "1.0"
+dashmap = "6.1"
+goldberg = "0.1.0"
+jni = { git = "https://github.com/jni-rs/jni-rs.git", branch = "master", package = "jni", features = ["invocation"] }
+obfstr = "0.4.4"
+rand = "0.9"
+ristretto_classfile = "0.29.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+wraith-rs = { version = "0.1.8", default-features = false, features = ["full-with-kernel", "logging", "test-utils"] }
+zip = "2.4"
+zstd = "0.13"
+
+[target.'cfg(windows)'.dependencies]
+antilysis = "0.2.2"
+memory-module-sys = "0.3"
+minhook = "0.9"
+winapi = "0.3"
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_System_Diagnostics_Debug",
+  "Win32_System_Environment",
+  "Win32_System_LibraryLoader",
+] }

@@ -1,0 +1,22 @@
+# Rust build output (shared workspace target)
+/target
+
+# Bundled JVM runtime and native dependencies (large binaries, not for VCS)
+jdk-21.0.10+7-jre/
+jars/
+natives-windows-x86_64/
+
+# AI / agent tool generated content (like node_modules for skills)
+.agents/
+
+# Desktop frontend (desktop/jvmsense3-tauri-client)
+desktop/jvmsense3-tauri-client/node_modules/
+desktop/jvmsense3-tauri-client/dist/
+desktop/jvmsense3-tauri-client/.svelte-kit/
+desktop/jvmsense3-tauri-client/.vite/
+
+# Cloudflare Worker backend (backend/jvmsense3-cloudflare-worker)
+backend/jvmsense3-cloudflare-worker/.dev.vars
+backend/jvmsense3-cloudflare-worker/.wrangler/
+backend/jvmsense3-cloudflare-worker/node_modules/
+backend/jvmsense3-cloudflare-worker/worker-configuration.d.ts
