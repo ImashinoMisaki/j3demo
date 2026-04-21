@@ -1,5 +1,6 @@
-# Rust build output (shared workspace target)
+# Rust build output
 /target
+apps/desktop/src-tauri/target/
 
 # Bundled JVM runtime and native dependencies (large binaries, not for VCS)
 jdk-21.0.10+7-jre/
@@ -9,14 +10,22 @@ natives-windows-x86_64/
 # AI / agent tool generated content (like node_modules for skills)
 .agents/
 
-# Desktop frontend (desktop/jvmsense3-tauri-client)
-desktop/jvmsense3-tauri-client/node_modules/
-desktop/jvmsense3-tauri-client/dist/
-desktop/jvmsense3-tauri-client/.svelte-kit/
-desktop/jvmsense3-tauri-client/.vite/
+# Root workspace artifacts
+node_modules/
+.pnpm-store/
+.turbo/
 
-# Cloudflare Worker backend (backend/jvmsense3-cloudflare-worker)
-backend/jvmsense3-cloudflare-worker/.dev.vars
-backend/jvmsense3-cloudflare-worker/.wrangler/
-backend/jvmsense3-cloudflare-worker/node_modules/
-backend/jvmsense3-cloudflare-worker/worker-configuration.d.ts
+# Desktop frontend (apps/desktop)
+apps/desktop/node_modules/
+apps/desktop/dist/
+apps/desktop/.svelte-kit/
+apps/desktop/.vite/
+
+# Cloudflare Worker backend (apps/backend)
+apps/backend/.dev.vars
+apps/backend/.wrangler/
+apps/backend/node_modules/
+apps/backend/worker-configuration.d.ts
+
+.dual-graph/
+.dual-graph-context/

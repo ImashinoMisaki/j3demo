@@ -1,0 +1,40 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "check": {
+      "dependsOn": ["^check"],
+      "outputs": []
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"],
+      "outputs": []
+    },
+    "typegen": {
+      "outputs": ["worker-configuration.d.ts"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "tauri:dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "tauri:build": {
+      "outputs": ["src-tauri/target/**"]
+    },
+    "deploy": {
+      "cache": false
+    },
+    "d1:migrate:local": {
+      "cache": false
+    },
+    "d1:migrate:remote": {
+      "cache": false
+    }
+  }
+}

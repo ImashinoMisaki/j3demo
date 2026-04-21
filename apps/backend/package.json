@@ -1,0 +1,17 @@
+{
+  "name": "jvmsense3-serverless-backend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "check": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy",
+    "d1:migrate:local": "wrangler d1 migrations apply jvmsense3-db --local",
+    "d1:migrate:remote": "wrangler d1 migrations apply jvmsense3-db --remote",
+    "typecheck": "pnpm run typegen && wrangler types --check",
+    "typegen": "wrangler types"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -6,6 +6,11 @@
       "sourceType": "github",
       "computedHash": "02ef72b4906d295d03da15d52357babdef06a762f0374b85c89c73c9b22a7bad"
     },
+    "docx": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "150be87ff7b18f273ad07da303adb1cf2ca21cc3e76db7a2cf0373405178a278"
+    },
     "frontend-design": {
       "source": "anthropics/skills",
       "sourceType": "github",

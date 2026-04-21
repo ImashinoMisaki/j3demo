@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "jvmsense3 Tauri Client",
+  "version": "0.1.0",
+  "identifier": "com.jvmsense3.client",
+  "build": {
+    "beforeDevCommand": "pnpm.cmd dev",
+    "beforeBuildCommand": "pnpm.cmd build",
+    "devUrl": "http://127.0.0.1:1420",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "jvmsense3 Client",
+        "width": 1180,
+        "height": 820,
+        "minWidth": 980,
+        "minHeight": 700,
+        "resizable": true,
+        "decorations": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": ["jvmsense3"]
+      }
+    }
+  },
+  "bundle": {
+    "active": false
+  }
+}

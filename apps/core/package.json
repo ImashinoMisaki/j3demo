@@ -1,0 +1,10 @@
+{
+  "name": "jvmsense3-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "jvmsense3 Rust protection core",
+  "scripts": {
+    "build": "cargo.exe build --manifest-path Cargo.toml",
+    "check": "cargo.exe check --manifest-path Cargo.toml"
+  }
+}

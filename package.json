@@ -1,0 +1,26 @@
+{
+  "name": "jvmsense3-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.31.0",
+  "scripts": {
+    "build": "pnpm.cmd exec turbo run build --filter=jvmsense3-core --filter=jvmsense3-web-frontend --filter=jvmsense3-tauri-client",
+    "check": "pnpm.cmd exec turbo run check --filter=jvmsense3-core --filter=jvmsense3-web-frontend --filter=jvmsense3-tauri-client --filter=jvmsense3-serverless-backend",
+    "typecheck": "pnpm.cmd exec turbo run typecheck --filter=jvmsense3-web-frontend --filter=jvmsense3-tauri-client --filter=jvmsense3-serverless-backend",
+    "typegen": "pnpm.cmd exec turbo run typegen --filter=jvmsense3-serverless-backend",
+    "dev": "pnpm.cmd exec turbo run dev --parallel --filter=jvmsense3-web-frontend --filter=jvmsense3-tauri-client --filter=jvmsense3-serverless-backend",
+    "dev:frontend": "pnpm.cmd exec turbo run dev --filter=jvmsense3-web-frontend",
+    "dev:desktop": "pnpm.cmd exec turbo run dev --filter=jvmsense3-tauri-client",
+    "dev:backend": "pnpm.cmd exec turbo run dev --filter=jvmsense3-serverless-backend",
+    "tauri:dev": "pnpm.cmd exec turbo run tauri:dev --filter=jvmsense3-tauri-client",
+    "tauri:build": "pnpm.cmd exec turbo run tauri:build --filter=jvmsense3-tauri-client",
+    "deploy:backend": "pnpm.cmd exec turbo run deploy --filter=jvmsense3-serverless-backend",
+    "migrate:local": "pnpm.cmd exec turbo run d1:migrate:local --filter=jvmsense3-serverless-backend",
+    "migrate:remote": "pnpm.cmd exec turbo run d1:migrate:remote --filter=jvmsense3-serverless-backend",
+    "cargo:build": "pnpm.cmd --filter jvmsense3-core build",
+    "cargo:check": "pnpm.cmd --filter jvmsense3-core check"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.6"
+  }
+}

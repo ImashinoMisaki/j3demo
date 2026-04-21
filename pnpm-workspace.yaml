@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+onlyBuiltDependencies:
+  - carbon-components-svelte
+  - esbuild
+  - sharp
+  - workerd

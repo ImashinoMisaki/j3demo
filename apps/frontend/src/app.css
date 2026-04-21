@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&display=swap');
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  --web-bg: #eef3f8;
+  --web-surface: rgba(255, 255, 255, 0.76);
+  --web-surface-strong: rgba(255, 255, 255, 0.94);
+  --web-line: rgba(20, 33, 51, 0.1);
+  --web-line-strong: rgba(20, 33, 51, 0.18);
+  --web-text: #142133;
+  --web-muted: #607089;
+  --web-accent: #1366d6;
+  --web-teal: #209d8f;
+  --web-danger: #da1e28;
+  --web-ok: #198038;
+  --web-shadow: 0 22px 55px rgba(19, 35, 58, 0.08);
+  --web-shadow-soft: 0 12px 28px rgba(19, 35, 58, 0.06);
+  --font-display: 'IBM Plex Serif', 'Aptos Display', 'Georgia', serif;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--web-text);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at top left, rgba(19, 102, 214, 0.14), transparent 24%),
+    radial-gradient(circle at right 14%, rgba(32, 157, 143, 0.1), transparent 18%),
+    linear-gradient(180deg, #f8fbff 0%, var(--web-bg) 100%);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(19, 33, 51, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(19, 33, 51, 0.035) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent 85%);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.panel {
+  position: relative;
+  border: 1px solid var(--web-line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, var(--web-surface) 100%);
+  box-shadow: var(--web-shadow);
+  backdrop-filter: blur(18px);
+}
+
+.panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.36), transparent 38%);
+}
+
+.panel-soft {
+  border: 1px solid rgba(20, 33, 51, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(248, 251, 255, 0.72) 100%);
+  box-shadow: var(--web-shadow-soft);
+}
+
+.eyebrow {
+  color: var(--web-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.section-title,
+.hero-title,
+.preview-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 6vw, 5.8rem);
+  line-height: 0.95;
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  line-height: 1;
+}
+
+.muted-copy {
+  color: var(--web-muted);
+  line-height: 1.7;
+}
+
+.signal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid rgba(19, 102, 214, 0.18);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.55rem 0.9rem;
+  font-size: 0.84rem;
+  color: var(--web-muted);
+}
+
+.signal-pill__dot {
+  height: 0.55rem;
+  width: 0.55rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, var(--web-accent) 0%, var(--web-teal) 100%);
+  box-shadow: 0 0 0 0.35rem rgba(19, 102, 214, 0.1);
+}
+
+.primary-btn,
+.secondary-btn,
+.ghost-btn,
+.auth-toggle__button,
+.field-input {
+  border-radius: 0;
+  transition:
+    transform 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    color 140ms ease;
+}
+
+.primary-btn {
+  border: 1px solid rgba(19, 102, 214, 0.24);
+  background: linear-gradient(180deg, rgba(19, 102, 214, 0.95) 0%, rgba(15, 89, 188, 0.96) 100%);
+  color: white;
+  box-shadow: 0 14px 26px rgba(19, 102, 214, 0.18);
+}
+
+.secondary-btn {
+  border: 1px solid rgba(20, 33, 51, 0.12);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--web-text);
+}
+
+.ghost-btn {
+  border: 1px dashed rgba(20, 33, 51, 0.18);
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--web-muted);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.ghost-btn:hover,
+.auth-toggle__button:hover,
+.field-input:focus {
+  transform: translateY(-1px);
+}
+
+.field-label {
+  color: var(--web-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.field-input {
+  width: 100%;
+  border: 1px solid var(--web-line);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--web-text);
+  padding: 0.95rem 1rem;
+  outline: none;
+}
+
+.field-input:focus {
+  border-color: rgba(19, 102, 214, 0.4);
+  box-shadow: 0 0 0 4px rgba(19, 102, 214, 0.08);
+}
+
+.status-card {
+  border-left: 3px solid var(--web-accent);
+}
+
+.status-card[data-tone='success'] {
+  border-left-color: var(--web-ok);
+}
+
+.status-card[data-tone='error'] {
+  border-left-color: var(--web-danger);
+}
+
+.auth-toggle {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  border: 1px solid rgba(20, 33, 51, 0.08);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.auth-toggle__button {
+  border: 0;
+  background: transparent;
+  color: var(--web-muted);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+}
+
+.auth-toggle__button--active {
+  color: var(--web-text);
+  background: linear-gradient(180deg, rgba(19, 102, 214, 0.14) 0%, rgba(19, 102, 214, 0.08) 100%);
+  box-shadow: inset 0 0 0 1px rgba(19, 102, 214, 0.16);
+}
+
+.desktop-window {
+  border: 1px solid var(--web-line);
+  background: linear-gradient(180deg, rgba(248, 251, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.desktop-window__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(20, 33, 51, 0.08);
+  padding: 0.85rem 1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(246, 249, 253, 0.82) 100%);
+}
+
+.desktop-window__tabs {
+  display: inline-flex;
+  gap: 0.45rem;
+  padding: 0.3rem;
+  border: 1px solid rgba(20, 33, 51, 0.08);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.desktop-window__tab {
+  padding: 0.55rem 0.8rem;
+  color: var(--web-muted);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.desktop-window__tab--active {
+  color: var(--web-text);
+  background: linear-gradient(180deg, rgba(19, 102, 214, 0.14) 0%, rgba(19, 102, 214, 0.08) 100%);
+}
+
+.desktop-window__screen {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+}
+
+.metric-strip {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .metric-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
